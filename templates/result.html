@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>Suggestion</title>
+</head>
+<body>
+    <h1>Recommended Items</h1>
+
+    <p>Your choice :{{ choice }}</p>
+
+    <ul>
+        {% for  item in items %}
+        <li>{{ item }}</li>
+
+        {% endfor %}
+    </ul>
+
+<a href = "/recommendation"></a>
+    
+</body>
+</html>

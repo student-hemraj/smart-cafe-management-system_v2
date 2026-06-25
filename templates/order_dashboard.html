@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Cafe Dashboard</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.dash-title{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:30px;
+}
+
+/* Cards */
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:220px;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    margin:0;
+    color:#27ae60;
+}
+
+.card p{
+    color:#555;
+}
+
+/* Chart */
+.chart-section{
+    text-align:center;
+    margin-top:40px;
+}
+
+.chart-section img{
+    max-width:700px;
+    width:100%;
+    border-radius:10px;
+    box-shadow:0px 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+.btn:hover{
+    background:#2980b9;
+}
+
+/* Tables */
+.table-container{
+    background:white;
+    padding:20px;
+    margin-top:30px;
+    border-radius:15px;
+    box-shadow:0px 4px 12px rgba(0,0,0,0.1);
+    overflow-x:auto;
+}
+
+h2{
+    color:#2c3e50;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#3498db;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+tr:hover{
+    background:#f2f2f2;
+}
+
+.invoice-btn{
+    text-decoration:none;
+    background:#27ae60;
+    color:white;
+    padding:8px 12px;
+    border-radius:6px;
+}
+
+.invoice-btn:hover{
+    background:#1e8449;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="dash-title">☕ Smart Cafe Dashboard</h1>
+
+<!-- Stats Cards -->
+<div class="stats">
+
+    <div class="card">
+        <h2>{{ booking_count }}</h2>
+        <p>Total Bookings</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ order_count }}</h2>
+        <p>Total Orders</p>
+    </div>
+
+    <div class="card">
+        <h2>₹{{ revenue }}</h2>
+        <p>Total Revenue</p>
+    </div>
+
+</div>
+
+<!-- Chart Section -->
+<div class="chart-section">
+
+    <h2>📊 Sales Chart</h2>
+
+    <img src="/static/chart.png" alt="Sales Chart">
+
+    <br>
+
+    <a href="/chart">
+        <button class="btn">View Full Chart</button>
+    </a>
+
+    <a href="/download_chart">
+        <button class="btn">Download Chart</button>
+    </a>
+
+</div>
+
+<!-- Booking Table -->
+<div class="table-container">
+
+<h2>📅 Booking Records</h2>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Email</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Seats</th>
+    <th>Request</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b[0] }}</td>
+    <td>{{ b[1] }}</td>
+    <td>{{ b[2] }}</td>
+    <td>{{ b[3] }}</td>
+    <td>{{ b[4] }}</td>
+    <td>{{ b[5] }}</td>
+    <td>{{ b[6] }}</td>
+    <td>{{ b[7] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- Orders Table -->
+<div class="table-container">
+
+<h2>🛒 Order Records</h2>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Item</th>
+    <th>Quantity</th>
+    <th>Total Price</th>
+    <th>Invoice</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+    <td>{{ order[0] }}</td>
+    <td>{{ order[1] }}</td>
+    <td>{{ order[2] }}</td>
+    <td>{{ order[3] }}</td>
+    <td>₹{{ order[4] }}</td>
+    <td>
+        <a class="invoice-btn"
+           href="/invoice/{{ order[0] }}">
+           🧾 Invoice
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+<!-- Contact Messages Table -->
+<div class="table-container">
+
+<h2>📩 Contact Messages</h2>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Message</th>
+</tr>
+
+{% for c in contacts %}
+<tr>
+    <td>{{ c[0] }}</td>
+    <td>{{ c[1] }}</td>
+    <td>{{ c[2] }}</td>
+    <td>{{ c[3] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

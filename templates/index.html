@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart cafe</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+ <div class="navbar">
+    <h2>Smart Cafe</h2>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/booking">Booking</a></li>
+        <li><a href="/order">Order</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/recommendation">Recommendation</a></li>
+        <li><a href="/prediction">Prediction</a></li>
+        <a href="/chatbot">🤖 AI Chatbot</a><br><br>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        
+    </ul>
+</div>
+    
+        
+
+
+    <div class="hero">
+        <img src="{{url_for('static',filename='images/cafe.jpg')}}" alt="Cafe Image" class="hero-img">
+        <h1>Welcome to smart cafe</h1>
+        <p>Order | Book | Enjoy</p>
+        <button>Book Table</button>
+
+    </div>
+    
+</body>
+</html>

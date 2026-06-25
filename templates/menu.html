@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cafe Menu</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1 class="menu-title">☕ Smart Cafe Menu</h1>
+
+    <!-- Search Bar -->
+    <div style="text-align:center; margin-bottom:25px;">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search Tea, Coffee, Cold Coffee, Sandwich..."
+            style="padding:12px; width:350px; border-radius:25px; font-size:16px; border:2px solid #8B4513;"
+        >
+    </div>
+
+    <!-- Menu Cards -->
+    <div class="menu-container">
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/tea.jpg') }}" alt="Tea">
+            <h3>Tea</h3>
+            <p>Fresh Hot Tea</p>
+            <p>⭐⭐⭐⭐⭐</p>
+            <p><strong>₹20</strong></p>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/coffee.jpg') }}" alt="Coffee">
+            <h3>Coffee</h3>
+            <p>Premium Coffee</p>
+            <p>⭐⭐⭐⭐⭐</p>
+            <p><strong>₹40</strong></p>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/coldcoffee.jpg') }}" alt="Cold Coffee">
+            <h3>Cold Coffee</h3>
+            <p>Chilled Cold Coffee</p>
+            <p>⭐⭐⭐⭐⭐</p>
+            <p><strong>₹80</strong></p>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/sandwich.jpg') }}" alt="Sandwich">
+            <h3>Sandwich</h3>
+            <p>Fresh Veg Sandwich</p>
+            <p>⭐⭐⭐⭐⭐</p>
+            <p><strong>₹60</strong></p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <!-- Back Button -->
+    <div style="text-align:center;">
+        <a href="/"
+           style="background:#8B4513;
+                  color:white;
+                  padding:12px 25px;
+                  text-decoration:none;
+                  border-radius:8px;
+                  font-size:16px;">
+            ⬅ Back to Home
+        </a>
+    </div>
+
+    <!-- Search Script -->
+    <script>
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+
+            let value = this.value.toLowerCase();
+            let cards = document.querySelectorAll(".card");
+
+            cards.forEach(card => {
+
+                let itemName = card.querySelector("h3").innerText.toLowerCase();
+
+                if (itemName.includes(value)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

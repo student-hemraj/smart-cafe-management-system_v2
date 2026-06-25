@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking</title>
+
+    <style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #8B4513, #D2B48C);
+    margin: 0;
+    padding: 0;
+}
+
+.booking-container{
+    width: 450px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align: center;
+    color: #8B4513;
+    margin-bottom: 20px;
+}
+
+input,
+textarea{
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus{
+    outline: none;
+    border-color: #8B4513;
+    box-shadow: 0 0 5px rgba(139,69,19,0.5);
+}
+
+button{
+    width: 100%;
+    padding: 12px;
+    background: #8B4513;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #A0522D;
+}
+
+textarea{
+    resize: none;
+    height: 80px;
+}
+</style>
+    
+</head>
+<body>
+
+<h1>Smart Cafe Table Booking</h1>
+
+<form action="/book" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <br><br>
+
+    <input type="text" name="phone" placeholder="Phone Number" required>
+    <br><br>
+
+    <input type=""email" name="email" placeholder="Email">
+    <br><br>
+
+    <input type="date" name="date" required>
+    <br><br>
+    
+    <input type="text" name="time" placeholder="Time (e.g. 7 PM)" required>
+    <br><br>
+   
+    <input type="number" name="seats" placeholder="Seats" required>
+    <br><br>
+
+   <input type="text" name="request" placeholder="Request">
+   <br><br>
+
+   <button type="submit">Book Now</button>
+</form>
+
+<hr>
+
+<h3>Cancel Booking</h3>
+
+<form action="/cancel_booking" method="POST">
+    <input type="number" name="id" placeholder="Enter Booking ID">
+    <button type="submit">Cancel Booking</button>
+</form>
+
+<a href="/">Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>chat dashboard</title>
+
+</head>
+<body>
+<h1>Cutsomer Conversation</h1>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Message</th>
+</tr>
+
+{% for chat in chats %}
+
+<tr>
+    <td>{{ chat[0] }}</td>
+    <td>{{ chat[1] }}</td>
+    <td>{{ chat[2 }}</td>
+
+</tr>
+
+{% endfor %}
+</table>
+</body>
+</html>

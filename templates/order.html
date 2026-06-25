@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Food</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#f5f7fa,#c3cfe2);
+}
+
+.container{
+    width:400px;
+    margin:60px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:25px;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:18px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#3498db;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#219150;
+}
+
+.back{
+    text-align:center;
+    margin-top:20px;
+}
+
+.back a{
+    text-decoration:none;
+    color:#3498db;
+    font-weight:bold;
+}
+
+.back a:hover{
+    color:#21618c;
+}
+
+.food-icon{
+    text-align:center;
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="food-icon">☕🍕</div>
+
+    <h1>Place Your Order</h1>
+
+    <form action="/save_order" method="POST">
+
+        <label>Customer Name</label>
+        <input type="text"
+               name="customer_name"
+               placeholder="Enter your name"
+               required>
+
+        <label>Select Item</label>
+        <select name="item">
+            <option>Tea</option>
+            <option>Coffee</option>
+            <option>Cold Coffee</option>
+            <option>Pizza</option>
+            <option>Sandwich</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number"
+               name="quantity"
+               min="1"
+               value="1">
+
+        <button type="submit">
+            🛒 Place Order
+        </button>
+
+    </form>
+
+    <div class="back">
+        <a href="/">⬅ Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>
